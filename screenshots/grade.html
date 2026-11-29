@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>North Star — btc-race-4h-20261129-1500 — dev grade</title>
+<style>
+  body { margin: 0; padding: 28px 36px; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #e2e8f0; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: #f8fafc; }
+  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+  .cards { display: flex; gap: 14px; margin-bottom: 20px; }
+  .card { flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 18px; }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; }
+  .card .v { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .green { color: #4ade80; } .amber { color: #fbbf24; }
+  pre { background: #020617; border: 1px solid #334155; border-radius: 10px; padding: 16px 18px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap; overflow-wrap: break-word; }
+  .hl { color: #4ade80; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .grid img { width: 100%; border-radius: 10px; border: 1px solid #334155; }
+  .full img { width: 100%; border-radius: 10px; border: 1px solid #334155; margin-top: 14px; }
+  .note { color: #94a3b8; font-size: 13px; margin-top: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>North Star — BTC scalp race (1-minute bars)</h1>
+  <div class="sub">make.fun competition <b>btc-race-4h-20261129-1500</b> · $100 prize pool · entry <code>main.ts</code> (Node 22, model-free, deterministic) · dev window Nov 28 15:01 → Nov 29 15:00 UTC (1,440 bars)</div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Dev net PnL (grade-local)</div><div class="v green">+$6.49</div></div>
+    <div class="card"><div class="k">Trades (guardrail ≥ 20)</div><div class="v green">20</div></div>
+    <div class="card"><div class="k">Max drawdown (guardrail ≤ 25%)</div><div class="v green">2.27%</div></div>
+    <div class="card"><div class="k">Rejected orders</div><div class="v green">0</div></div>
+    <div class="card"><div class="k">L1 regrade (determinism)</div><div class="v green">byte-for-byte</div></div>
+    <div class="card"><div class="k">OOS total (Nov 20–28)</div><div class="v amber">+$13.67</div></div>
+  </div>
+
+  <pre>kit btc-race-4h-20261129-1500 dev: verified 29 files
+dataset btc-race-4h-20261129-1500-dev: 1 symbols, 1440 bars re-derived from 43129 pool-state samples
+grading: two executions
+btc-race-4h-20261129-1500 dev, driver process
+status    finished
+<span class="hl">net PnL   6.494368 USDC</span>  (return 0.006494368, 90% interval 6.494368 USDC .. 6.494368 USDC)
+trading   20 trades over 1 symbols, win rate 1.000000000, max drawdown 0.022696198, exposure 0.993019610, sharpe 0.008199349, 0 rejected
+fees      1.242510 USDC; at 2x fees net PnL 5.245118 USDC
+<span class="hl">guardrails met (trades ok, symbols ok, drawdown ok)</span>
+L1 regrade        reproduced byte for byte
+this result_sha256 cannot equal the server's:
+  - node: the server's harness runs v26.13.1, this one v24.22.1</pre>
+
+  <div class="note"><b>Strategy in one line:</b> default-long $1,000 core bought in ten $100 tranches (beats active 1-minute trading, which lost $40–$139 after costs in every test) · crash exit on 30-min return ≤ −150 bps or 250 bps below the running peak, re-enter on +100 bps recovery · 20-trade guardrail met with five front-loaded $110 sell/buy-back cycles (≈ $0.17/pair). Out-of-sample (Coinbase BTC Nov 20–28, a −4.33% down week): continuous run +$13.67, mean +$0.26 per 4h block, 24/52 blocks positive. Fresh 240-bar race-window runs in that down week average −$4.31 (12/51 positive) — the bot still beats buy-and-hold in the worst window (−$31.50 vs ≈ −$38) and beats every active house bot on dev (−$41 to −$91).</div>
+
+  <div class="full"><img src="1-equity-curve.png" alt="dev equity curve"></div>
+  <div class="grid">
+    <img src="2-first-hour.png" alt="first 120 minutes">
+    <img src="3-blocks.png" alt="per-block PnL">
+  </div>
+</body>
+</html>

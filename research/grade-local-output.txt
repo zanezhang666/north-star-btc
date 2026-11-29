@@ -1,0 +1,22 @@
+kit btc-race-4h-20261129-1500 dev: verified 29 files
+dataset btc-race-4h-20261129-1500-dev: 1 symbols, 1440 bars re-derived from 43129 pool-state samples
+bot /home/hatch/workspace/goals/makefun-btc-race-4h-20261129-1500 @ worktree@409a2acdfdbf: 24 entries
+grading: two executions
+btc-race-4h-20261129-1500 dev, driver process
+bot       /home/hatch/workspace/goals/makefun-btc-race-4h-20261129-1500 @ worktree@409a2acdfdbf
+status    finished
+net PnL   6.494368 USDC  (return 0.006494368, 90% interval 6.494368 USDC .. 6.494368 USDC)
+trading   20 trades over 1 symbols, win rate 1.000000000, max drawdown 0.022696198, exposure 0.993019610, sharpe 0.008199349, 0 rejected
+fees      1.242510 USDC; at 2x fees net PnL 5.245118 USDC
+guardrails met (trades ok, symbols ok, drawdown ok)
+cost      unpriced over 0 usage lines (provenance none)
+authored  0.000000000 of 1612 counted lines
+eligible  ranked yes, prize no, efficiency no (no_transcripts, coverage_below_gate, cost_unpriced)
+          the grade's alone: where btc-race-4h-20261129-1500 requires transcripts, the site's transcript gate runs at submission and can still refuse the entry (thinking_reproduces, thinking_revised and the rest); `makefun check --kit . --repo <your repository>` runs that gate over your transcripts, or where the competition takes no transcript upload says each check's bar
+action_log_sha256 c65b950b02775c4505456f7710739d63e3bba2bd998f8d72c80e5c6442d57592
+result_sha256     c4308a9b353fd7b019f9e122084c57f18ba3664f9321ff7e447e8ae3f7464ffc
+L1 regrade        reproduced byte for byte
+entry             not a house account's, not a baseline, no transcripts (--house, --baseline and the transcripts are part of the score)
+this result_sha256 cannot equal the server's:
+  - node: the server's harness runs v26.13.1, this one v24.22.1
+note: process driver: the bot ran on this machine unisolated and the score records no image digest; a server grading in its docker sandbox records one, so only a server on the process driver (a dev server) records this result_sha256
